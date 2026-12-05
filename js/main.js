@@ -1,8 +1,9 @@
 /* ---- Studio settings: replace the phone number (country code + number, digits only) ---- */
 const PHONE = "91XXXXXXXXXX";
-const $ = (s, c = document) => c.querySelector(s);
-const src = (id, w) => `img/p${id}-${w}.webp`;
-const set = id => `${src(id, 480)} 480w, ${src(id, 800)} 800w, ${src(id, 1200)} 1200w`;
+const $ = (s, c = document) => c.querySelector(s);const src = (id, w) => `img/p${id}-${w}.webp`;
+const ws = id => [480, 800, 1200].filter(x => x === 480 || x <= byId[id][3]); // only sizes that exist
+const set = id => ws(id).map(x => `${src(id, x)} ${x}w`).join(", ");
+const big = id => src(id, Math.max(...ws(id)));                               // largest real file
 const waLink = t => `https://wa.me/${PHONE}${t ? "?text=" + encodeURIComponent(t) : ""}`;
 
 /* contact links */
@@ -79,7 +80,7 @@ let at = 0;
 function view(i) {
   at = (i + list.length) % list.length;
   const w = list[at];
-  lbImg.src = src(w[0], 1200); lbImg.alt = w[2]; lbCap.textContent = `${w[2]} (${at + 1}/${list.length})`;
+  lbImg.src = big(w[0]); lbImg.alt = w[2]; lbCap.textContent = `${w[2]} (${at + 1}/${list.length})`;
 }
 function openLb(i) { view(i); lb.showModal(); document.body.style.overflow = "hidden"; }
 lb.addEventListener("close", () => (document.body.style.overflow = ""));
